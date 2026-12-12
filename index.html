@@ -109,6 +109,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .note{font-size:14px;color:var(--soft);margin-top:12px}
 .badge{display:inline-block;background:var(--orange);color:var(--orangeInk);font-weight:600;border-radius:10px;padding:10px 14px;margin-top:6px}
 @media(max-width:820px){.speak .wrap{grid-template-columns:minmax(0,1fr)}}
+.talk{display:flex;align-items:center;gap:16px}.talk h2{margin:0}.point{flex:none;width:clamp(64px,9vw,92px);height:auto}
+@media (prefers-reduced-motion:no-preference){.point{transform-origin:50% 50%;animation:poke 2.8s ease-in-out infinite}.point .ray{animation:glow 2.8s ease-in-out infinite}@keyframes poke{45%{transform:scale(1.08)}}@keyframes glow{0%,100%{opacity:.25}45%{opacity:1}}}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .rows{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .row{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -255,7 +257,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <svg class="d-g" style="right:-60px;top:-50px;width:260px;opacity:.10" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="currentColor"/></svg>
 </div><div class="wrap">
   <div>
-    <h2>Let's talk about your business</h2>
+    <div class="talk"><svg class="point" viewBox="0 0 120 120" aria-hidden="true">
+      <g class="ray" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"><path d="M60 14v-8"/><path d="M88 26l6-6"/><path d="M32 26l-6-6"/><path d="M100 54h8"/></g>
+      <path d="M0 120V96q18-14 40-8l14 32z" fill="var(--orange)"/>
+      <path d="M28 104q6-6 14-6" fill="none" stroke="var(--orangeInk)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+      <ellipse cx="64" cy="72" rx="31" ry="28" fill="#f2c6a3" stroke="var(--deep)" stroke-width="3"/>
+      <path d="M70 92q10 2 18-6M76 82q9 1 15-7M80 70q7 0 11-6" fill="none" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M38 62q2-14 16-18" fill="none" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="60" cy="56" r="19" fill="#f8d6ba" stroke="var(--deep)" stroke-width="3"/>
+      <ellipse cx="60" cy="50" rx="9" ry="7" fill="#fff4ec" stroke="var(--deep)" stroke-width="2"/>
+    </svg><h2>Let's Talk About Your Business</h2></div>
     <p>Tell me what's on your plate and where things feel stuck. I'll reply with a time for a short discovery call.</p>
     <p>I reply to messages on weekdays between 8 AM and 5 PM, Philippine time.</p>
   </div>

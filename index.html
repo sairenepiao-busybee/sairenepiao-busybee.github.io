@@ -370,7 +370,11 @@ const steps=[
 const stepIco=['listen','diagnose','recal','rollout'];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="dot">${i+1}</div>${icon(stepIco[i])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 const topics=[
- ["Back To Your Why","Going back to how you started, and remembering why you said yes in the first place."]
+ ["Back To Your Why","Going back to how you started, and remembering why you said yes in the first place."],
+ ["Saying Yes On Purpose","How to notice what you agree to, and protect your time for the work that matters."],
+ ["Systems That Give You Your Life Back","Small, steady habits and processes that stop the daily scramble."],
+ ["Wellbeing For The People Who Keep Things Running","Caring for teachers, staff and teams so they can keep caring for others."],
+ ["Growing A Second Path While You Work","Building a business or calling alongside a full-time job."]
 ];
 document.getElementById('topics').innerHTML=topics.map((t,i)=>`<div class="topic">${icon(['why','yes','systems','care','grow'][i])}<div><h3>${t[0]}</h3><p>${t[1]}</p></div></div>`).join('');
 document.querySelectorAll('[data-ico]').forEach(el=>{el.innerHTML=icon(el.dataset.ico)});

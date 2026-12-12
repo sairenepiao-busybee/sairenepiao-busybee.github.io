@@ -296,12 +296,13 @@ const steps=[
 ];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="dot">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 const topics=[
+ ["Back To Your Why","Going back to how you started, and remembering why you said yes in the first place."],
  ["Saying yes on purpose","How to notice what you agree to, and protect your time for the work that matters."],
  ["Systems that give you your life back","Small, steady habits and processes that stop the daily scramble."],
  ["Wellbeing for the people who keep things running","Caring for teachers, staff and teams so they can keep caring for others."],
  ["Growing a second path while you work","Building a business or calling alongside a full-time job."]
 ];
-document.getElementById('topics').innerHTML=topics.map(t=>`<div class="topic"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')+'<p class="note">Sample talk topics, to be replaced with your own.</p>';
+document.getElementById('topics').innerHTML=topics.map(t=>`<div class="topic"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')+'<p class="note">The topics after the first are samples, to be replaced with your own.</p>';
 }
 </script>
 </body>

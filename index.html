@@ -72,7 +72,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
 .tags li{background:var(--sage);border-radius:999px;padding:6px 14px;font-size:17px}
-@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.photo{max-width:260px}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.pwrap{max-width:260px}.facts{grid-template-columns:minmax(0,1fr)}}
 .values{background:var(--blush)}
 .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
 .pillar{background:var(--bg);border-radius:22px;padding:28px;border:1px solid var(--line);border-top:5px solid var(--rose);display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start}
@@ -156,6 +156,16 @@ html.js [data-view]:not(.on){display:none}
 .name::after{content:"";position:absolute;left:-2%;right:-4%;bottom:0;height:.36em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C40 4 80 17 120 10 S175 3 197 9' fill='none' stroke='%23d97757' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M150 14 C165 12 178 14 188 17' fill='none' stroke='%23f6c3ad' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
 .logo .name{font-size:29px}
 .hero .brand{margin:0 0 12px;color:#fff;font-size:clamp(44px,5.8vw,62px)}
+
+.pwrap{position:relative;perspective:900px}
+.photo{transition:transform .35s ease,box-shadow .35s ease;transform:translateY(var(--ly,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));outline:none}
+.photo img{transition:transform .5s ease}
+.pwrap.on .photo{--ly:-6px;box-shadow:0 0 0 4px rgba(217,119,87,.55),0 22px 44px -22px rgba(36,59,55,.5)}
+.pwrap.on .photo img{transform:scale(1.03)}
+.photo:focus-visible{box-shadow:0 0 0 4px var(--rose)}
+.hi{position:absolute;top:14px;right:-10px;z-index:2;background:var(--rose);color:var(--roseInk);font-weight:700;font-size:18px;padding:8px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 18px -10px rgba(33,53,47,.5);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .3s ease,transform .3s ease;pointer-events:none;white-space:nowrap}
+.pwrap.on .hi{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.photo,.photo img,.hi{transition:opacity .2s ease}.pwrap.on .photo{--ly:0;--rx:0deg!important;--ry:0deg!important}.pwrap.on .photo img{transform:none}.hi{transform:none}}
 </style>
 </head>
 <body>
@@ -226,7 +236,7 @@ html.js [data-view]:not(.on){display:none}
 <svg class="d-o" style="left:-120px;top:20px;width:520px;opacity:.12" viewBox="0 0 200 200"><path fill="currentColor" d="M44 30c30-28 92-22 122 10s30 92-6 120-98 34-128 2S14 58 44 30z"/></svg>
 <svg class="d-g hide-s" style="right:3%;bottom:5%;width:150px;opacity:.20" viewBox="0 0 136 132"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="10" y="104" width="120" height="24" rx="4"/><rect x="22" y="80" width="104" height="24" rx="4"/><rect x="4" y="56" width="112" height="24" rx="4"/></g><path d="M100 104v24M38 80v24M92 56v24" stroke="#d97757" stroke-width="4"/><path d="M70 56V22" stroke="currentColor" stroke-width="3"/><path d="M70 40c-14-2-20-12-19-22 11 2 18 10 19 22zM70 30c12-3 17-12 16-21-10 2-15 9-16 21z" fill="currentColor"/></svg>
 </div><div class="wrap">
-  <div class="photo"><img src="portrait.jpg" alt="Portrait of Sarah Irene Piao in an orange blazer" width="720" height="720"></div>
+  <div class="pwrap" id="pwrap"><div class="photo" tabindex="0" role="img" aria-label="Portrait of Sarah Irene Piao in an orange blazer"><img src="portrait.jpg" alt="" width="720" height="720"></div><span class="hi" aria-hidden="true">Hi, I'm Sarah!</span></div>
   <div>
     <h2>Hi, I'm Sarah.</h2>
     <p>I've spent about 20 years in the corporate world and 14 years freelancing alongside it. Along the way I've supported executives, kept the books, solved technical problems for global teams and taught English to learners around the world.</p>
@@ -370,6 +380,17 @@ function show(){
   root.style.scrollBehavior='auto';if(sub)sub.scrollIntoView();else window.scrollTo(0,0);root.style.scrollBehavior='';
 }
 addEventListener('hashchange',show);show();
+/* Photo: gentle lift and tilt on hover, same on tap */
+{const pw=document.getElementById('pwrap'),ph=pw.querySelector('.photo');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const on=()=>pw.classList.add('on'),off=()=>{pw.classList.remove('on');ph.style.removeProperty('--rx');ph.style.removeProperty('--ry')};
+pw.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});
+pw.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});
+pw.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm)return;const r=ph.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--ry',(x*8).toFixed(2)+'deg');ph.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
+pw.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')pw.classList.contains('on')?off():on()});
+ph.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pw.classList.contains('on')?off():on()}});
+ph.addEventListener('focus',()=>{if(ph.matches(':focus-visible'))on()});ph.addEventListener('blur',off);
+document.addEventListener('pointerdown',e=>{if(!pw.contains(e.target))off()});}
 }
 </script>
 </body>

@@ -77,7 +77,22 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .services{background:var(--sage)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
 .card{background:var(--bg);border-radius:18px;padding:22px;border:1px solid var(--line)}
-.card svg{width:40px;height:40px;margin-bottom:12px}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -22px rgba(36,59,55,.55)}
+.card .ico{width:64px;height:64px;margin-bottom:14px;display:block;transition:transform .35s ease}
+.card:hover .ico{transform:rotate(-4deg) scale(1.07)}
+.ico .wig,.ico .lift,.ico .tilt{transform-box:fill-box;transform-origin:center}
+.ico .tilt{transform-origin:50% 0}
+@media (prefers-reduced-motion:no-preference){
+.card:hover .wig{animation:wig .9s ease-in-out}
+.card:hover .lift{animation:lift 1s ease-in-out}
+.card:hover .tilt{animation:tilt 1.2s ease-in-out}
+@keyframes wig{30%{transform:rotate(-10deg) scale(1.12)}65%{transform:rotate(8deg) scale(1.05)}}
+@keyframes lift{45%{transform:translateY(-5px)}}
+@keyframes tilt{30%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}}
+.grid.anim .card{opacity:0;transform:translateY(16px)}
+.grid.anim .card.in{opacity:1;transform:none;transition:opacity .5s ease calc(var(--i)*70ms),transform .5s ease calc(var(--i)*70ms),box-shadow .25s}
+.grid.anim .card.in:hover{transform:translateY(-5px);transition-delay:0s}}
 .card p{color:var(--soft);font-size:16px;margin:0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px}
 .step{padding:0 18px 0 0;position:relative}
@@ -257,18 +272,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 {
-const icon=(d)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d97757" opacity=".18"/><path d="${d}" fill="none" stroke="#3a7567" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICONS={sop:`<rect width="64" height="64" rx="16" fill="#fdf0e6"/><rect x="14" y="12" width="28" height="40" rx="4" fill="#fff" stroke="#3a7567" stroke-width="3"/><rect x="22" y="8" width="12" height="8" rx="2" fill="#3a7567"/><path d="M20 25h10M20 33h14M20 41h8" stroke="#7fbcab" stroke-width="3" stroke-linecap="round"/><g class="wig"><circle cx="45" cy="45" r="12" fill="#d97757"/><path d="M39.5 45a5.5 5.5 0 0 1 9.5-3.8M50.5 45a5.5 5.5 0 0 1-9.5 3.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M49.5 37.5v4h-4M40.5 52.5v-4h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`,survey:`<rect width="64" height="64" rx="16" fill="#e4eee9"/><rect x="10" y="14" width="38" height="40" rx="6" fill="#fff" stroke="#3a7567" stroke-width="3"/><circle cx="19" cy="25" r="3.5" fill="none" stroke="#3a7567" stroke-width="2.5"/><circle cx="19" cy="34" r="3.5" fill="#d97757" stroke="#d97757" stroke-width="2.5"/><circle cx="19" cy="43" r="3.5" fill="none" stroke="#3a7567" stroke-width="2.5"/><path d="M27 25h14M27 34h14M27 43h10" stroke="#7fbcab" stroke-width="3" stroke-linecap="round"/><path class="wig" d="M50.0 5.0L52.6 11.4L59.5 11.9L54.2 16.4L55.9 23.1L50.0 19.4L44.1 23.1L45.8 16.4L40.5 11.9L47.4 11.4Z" fill="#d97757" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`,analytics:`<rect width="64" height="64" rx="16" fill="#fdf0e6"/><path d="M12 52h40" stroke="#3a7567" stroke-width="3" stroke-linecap="round"/><rect x="15" y="36" width="8" height="16" rx="2" fill="#7fbcab"/><rect x="27" y="28" width="8" height="24" rx="2" fill="#3a7567"/><rect x="39" y="22" width="8" height="30" rx="2" fill="#7fbcab"/><g class="wig"><path d="M13 30L24 22L32 27L48 11" fill="none" stroke="#d97757" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 11h7v7" fill="none" stroke="#d97757" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="22" r="3" fill="#fff" stroke="#d97757" stroke-width="2.5"/></g>`,plan:`<rect width="64" height="64" rx="16" fill="#e4eee9"/><g class="lift"><path d="M18 34l-6 9v5l7-4zM46 34l6 9v5l-7-4z" fill="#d97757"/><path d="M32 8c9 7 12 16 12 25v10H20V33c0-9 3-18 12-25z" fill="#fff" stroke="#3a7567" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="27" r="5" fill="#bfe3d8" stroke="#3a7567" stroke-width="2.5"/><path class="wig" d="M26 45c0 6 3 10 6 13 3-3 6-7 6-13z" fill="#d97757"/><path d="M29.5 45c0 3 1 5 2.5 7 1.5-2 2.5-4 2.5-7z" fill="#f6c3ad"/></g>`,budget:`<rect width="64" height="64" rx="16" fill="#fdf0e6"/><path d="M32 16v32M22 51h20" stroke="#3a7567" stroke-width="3" stroke-linecap="round"/><g class="tilt"><path d="M12 22h40" stroke="#3a7567" stroke-width="3" stroke-linecap="round"/><path d="M12 22L7 36M12 22l5 14M52 22l-5 14M52 22l5 14" stroke="#3a7567" stroke-width="2"/><path d="M5 36h14a7 4.5 0 0 1-14 0z" fill="#bfe3d8" stroke="#3a7567" stroke-width="2"/><path d="M45 36h14a7 4.5 0 0 1-14 0z" fill="#bfe3d8" stroke="#3a7567" stroke-width="2"/><circle cx="52" cy="31" r="4.5" fill="#d97757"/><circle cx="52" cy="31" r="2" fill="none" stroke="#fff" stroke-width="1.5"/></g><circle cx="32" cy="15" r="3.5" fill="#3a7567"/>`,comms:`<rect width="64" height="64" rx="16" fill="#e4eee9"/><path d="M12 27h9l19-11v32L21 37h-9z" fill="#d97757"/><rect x="14" y="37" width="7" height="12" rx="2.5" fill="#3a7567"/><path d="M40 16v32" stroke="#3a7567" stroke-width="3" stroke-linecap="round"/><g class="wig"><path d="M46 26c2.5 2.5 2.5 9.5 0 12M51 21c5 5 5 17 0 22" fill="none" stroke="#3a7567" stroke-width="3" stroke-linecap="round"/></g>`,draft:`<rect width="64" height="64" rx="16" fill="#fdf0e6"/><path d="M14 9h22l10 10v36H14z" fill="#fff" stroke="#3a7567" stroke-width="3" stroke-linejoin="round"/><path d="M36 9v10h10" fill="none" stroke="#3a7567" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 27h18M20 34h18M20 41h9" stroke="#7fbcab" stroke-width="3" stroke-linecap="round"/><g class="wig"><path d="M34 51l17-17 5 5-17 17-7 2z" fill="#d97757"/><path d="M34 51l-2 7 7-2z" fill="#3a7567"/><path d="M48 37l5 5" stroke="#fff" stroke-width="1.8"/></g>`,sitin:`<rect width="64" height="64" rx="16" fill="#e4eee9"/><g class="wig"><circle cx="32" cy="15" r="5.5" fill="#d97757"/><path d="M23 34c0-7 4-11 9-11s9 4 9 11z" fill="#d97757"/></g><circle cx="15" cy="23" r="5" fill="#3a7567"/><path d="M7 40c0-6 4-10 8-10s8 4 8 10z" fill="#3a7567"/><circle cx="49" cy="23" r="5" fill="#3a7567"/><path d="M41 40c0-6 4-10 8-10s8 4 8 10z" fill="#3a7567"/><ellipse cx="32" cy="45" rx="22" ry="7" fill="#fff" stroke="#3a7567" stroke-width="3"/>`};
+const icon=(k)=>`<svg class="ico" viewBox="0 0 64 64" aria-hidden="true">${ICONS[k]}</svg>`;
 const svc=[
- ["SOP Recalibration","I review how your team does the work today and rewrite the steps so they're clear, current and easy to follow.","M12 13h16M12 20h16M12 27h10"],
- ["Surveys","I design short surveys that tell you what your clients and team actually think, then make sense of the answers.","M13 12h14v16H13zM17 18l2 2 4-4M17 25h6"],
- ["Analytics","I turn your numbers into a simple picture of what's working, what isn't and what to do next.","M12 28V20M19 28V13M26 28v-9"],
- ["Project Development Planning","From idea to launch, I map the phases, owners and dates so a project can actually move.","M12 27l6-6 4 4 7-9"],
- ["Budget Calibration","I match your spending to your priorities so money goes where it does the most good.","M20 11v18M25 15c0-2-2-3-5-3s-5 1-5 3 2 3 5 4 5 2 5 4-2 3-5 3-5-1-5-3"],
- ["Communication Before Rollout","Before anything changes, your people hear what's coming, why, and what it means for them.","M12 14h16v10H18l-5 4v-4h-1z"],
- ["Drafting","Proposals, policies, emails and reports, written clearly and ready for your review.","M14 27l2-6 10-10 4 4-10 10zM24 13l4 4"],
- ["Stakeholder Sit-Ins","I sit in with your team and partners to learn how things really run before suggesting changes.","M15 17a3 3 0 1 0 0-.1M25 17a3 3 0 1 0 0-.1M10 28c1-4 9-4 10 0M20 28c1-4 9-4 10 0"]
+ ["SOP Recalibration","I review how your team does the work today and rewrite the steps so they're clear, current and easy to follow.","sop"],
+ ["Surveys","I design short surveys that tell you what your clients and team actually think, then make sense of the answers.","survey"],
+ ["Analytics","I turn your numbers into a simple picture of what's working, what isn't and what to do next.","analytics"],
+ ["Project Development Planning","From idea to launch, I map the phases, owners and dates so a project can actually move.","plan"],
+ ["Budget Calibration","I match your spending to your priorities so money goes where it does the most good.","budget"],
+ ["Communication Before Rollout","Before anything changes, your people hear what's coming, why, and what it means for them.","comms"],
+ ["Drafting","Proposals, policies, emails and reports, written clearly and ready for your review.","draft"],
+ ["Stakeholder Sit-Ins","I sit in with your team and partners to learn how things really run before suggesting changes.","sitin"]
 ];
-document.getElementById('svc').innerHTML=svc.map(s=>`<div class="card">${icon(s[2])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const g=document.getElementById('svc');g.innerHTML=svc.map((s,i)=>`<div class="card" style="--i:${i}">${icon(s[2])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion:no-preference)').matches){g.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});g.querySelectorAll('.card').forEach(c=>io.observe(c))}
 const steps=[
  ["Listen","A discovery call and sit-ins to see how your business runs today."],
  ["Diagnose","I map what's working, what's stuck and what matters most."],

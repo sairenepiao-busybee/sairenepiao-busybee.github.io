@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sairene Syncs website</title>
-<meta name="claude:search" content="A one-page personal business website for an Online Business Management service and a motivational speaker. Visitors read who she is, what she stands for (well-being and self-led teams), the services offered, how the work runs, speaking topics and how to get in touch. Mid green bands with a warm orange accent, soft line drawings of books, lightbulbs and connected ideas in the backgrounds and an illustration of linked rings turning together. Also a portfolio, landing page or speaker profile.">
+<title>Sairene Syncs</title>
+<meta name="description" content="Sairene Syncs: online business management and motivational speaking by Sarah Irene Piao.">
 <link rel="icon" type="image/svg+xml" href="logo-mark.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -370,13 +370,9 @@ const steps=[
 const stepIco=['listen','diagnose','recal','rollout'];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="dot">${i+1}</div>${icon(stepIco[i])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 const topics=[
- ["Back To Your Why","Going back to how you started, and remembering why you said yes in the first place."],
- ["Saying Yes On Purpose","How to notice what you agree to, and protect your time for the work that matters."],
- ["Systems That Give You Your Life Back","Small, steady habits and processes that stop the daily scramble."],
- ["Wellbeing For The People Who Keep Things Running","Caring for teachers, staff and teams so they can keep caring for others."],
- ["Growing A Second Path While You Work","Building a business or calling alongside a full-time job."]
+ ["Back To Your Why","Going back to how you started, and remembering why you said yes in the first place."]
 ];
-document.getElementById('topics').innerHTML=topics.map((t,i)=>`<div class="topic">${icon(['why','yes','systems','care','grow'][i])}<div><h3>${t[0]}</h3><p>${t[1]}</p></div></div>`).join('')+'<p class="note">The topics after the first are samples, to be replaced with your own.</p>';
+document.getElementById('topics').innerHTML=topics.map((t,i)=>`<div class="topic">${icon(['why','yes','systems','care','grow'][i])}<div><h3>${t[0]}</h3><p>${t[1]}</p></div></div>`).join('');
 document.querySelectorAll('[data-ico]').forEach(el=>{el.innerHTML=icon(el.dataset.ico)});
 /* One page at a time: the part of the address after # picks the page */
 const PAGES={home:{t:'Sairene Syncs',n:null},about:{t:'About Me',n:['home','services']},services:{t:'Services',n:['about','speaking']},speaking:{t:'Speaking',n:['services','milestones']},milestones:{t:'Milestones',n:['speaking','contact']},contact:{t:'Work With Me',n:['milestones','home']}};

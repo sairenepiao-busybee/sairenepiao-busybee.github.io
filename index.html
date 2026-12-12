@@ -112,12 +112,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .talk{display:flex;align-items:center;gap:16px}.talk h2{margin:0}.point{flex:none;display:inline-block;font-size:clamp(36px,4.6vw,50px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 0 10px rgba(217,119,87,.35))}
 @media (prefers-reduced-motion:no-preference){.point{transform-origin:50% 60%;animation:poke 2.8s ease-in-out infinite}@keyframes poke{45%{transform:scale(1.1);filter:drop-shadow(0 0 16px rgba(217,119,87,.7))}}}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.rows{border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.row{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.row:last-child{border-bottom:0}
-.row span{color:var(--soft)}
-.row em{font-style:normal;color:var(--leaf);font-weight:600}
-.row a.lnk{color:var(--leaf);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.socials{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.soc{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--deep);color:#fff;box-shadow:0 6px 18px rgba(58,117,103,.25);transition:transform .2s ease,background .2s ease}.soc svg{width:28px;height:28px}a.soc:hover,a.soc:focus-visible{background:var(--orange);transform:translateY(-4px)}a.soc:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.soc.off{background:transparent;color:var(--deep);border:2px dashed var(--deep);box-shadow:none;opacity:.7}.based{display:flex;align-items:center;gap:8px;margin-top:20px;color:var(--soft)}.based svg{width:20px;height:20px;flex:none;color:var(--orange)}
 @media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:var(--onDeep);padding:26px max(5vw,16px);font-size:15px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -261,12 +256,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p>Tell me what's on your plate and where things feel stuck. I'll reply with a time for a short discovery call.</p>
     <p>I reply to messages on weekdays between 8 AM and 5 PM, Philippine time.</p>
   </div>
-  <div class="rows">
-    <div class="row"><span>Email</span><a class="lnk" href="mailto:sairenesyncs@gmail.com">sairenesyncs@gmail.com</a></div>
-    <div class="row"><span>LinkedIn</span><a class="lnk" href="https://www.linkedin.com/in/sarah-irene-piao-83861a286" target="_blank" rel="noopener">Sarah Irene Piao on LinkedIn</a></div>
-    <div class="row"><span>Facebook</span><a class="lnk" href="https://www.facebook.com/ninjamomma01" target="_blank" rel="noopener">Sarah on Facebook</a></div>
-    <div class="row"><span>Booking link</span><em>Calendar link to add</em></div>
-    <div class="row"><span>Based in</span><b>Philippines, working with clients online</b></div>
+  <div class="reach">
+  <div class="socials">
+    <a class="soc" href="mailto:sairenesyncs@gmail.com" aria-label="Email Sarah" title="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="soc" href="https://www.linkedin.com/in/sarah-irene-piao-83861a286" target="_blank" rel="noopener" aria-label="Sarah on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="4.2" y="9.5" width="3.3" height="10" rx=".6" fill="currentColor"/><circle cx="5.85" cy="5.9" r="2" fill="currentColor"/><path d="M10 9.5h3.1v1.5c.6-1 1.8-1.8 3.5-1.8 2.6 0 3.6 1.7 3.6 4.4v5.9h-3.3v-5.3c0-1.4-.4-2.3-1.7-2.3-1.4 0-2 1-2 2.4v5.2H10z" fill="currentColor"/></svg></a>
+    <a class="soc" href="https://www.facebook.com/ninjamomma01" target="_blank" rel="noopener" aria-label="Sarah on Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.6 21v-7.6h2.6l.4-3h-3v-1.9c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.6V21z" fill="currentColor"/></svg></a>
+    <span class="soc off" role="img" aria-label="Booking calendar, link coming soon" title="Booking link coming soon"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 14.5l2.2 2.2 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <p class="based"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>Philippines, working with clients online</p>
   </div>
 </div></section>
 

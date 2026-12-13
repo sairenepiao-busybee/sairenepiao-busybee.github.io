@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sairene Syncs</title>
-<meta name="description" content="Sairene Syncs: online business management and motivational speaking by Sarah Irene Piao.">
+<title>Sairene Syncs | Online Business Management and Motivational Speaking</title>
+<meta name="description" content="Sairene Syncs is online business management and motivational speaking by Sarah Irene Piao: SOPs, surveys, analytics, planning, budgets and talks that help teams work together.">
+<link rel="canonical" href="https://sairenepiao-busybee.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sairene Syncs">
+<meta property="og:title" content="Sairene Syncs | Online Business Management and Motivational Speaking">
+<meta property="og:description" content="Sairene Syncs is online business management and motivational speaking by Sarah Irene Piao: SOPs, surveys, analytics, planning, budgets and talks that help teams work together.">
+<meta property="og:url" content="https://sairenepiao-busybee.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Sairene Syncs","alternateName":"Sairene Syncs by Sarah Irene Piao","url":"https://sairenepiao-busybee.github.io/","description":"Online business management and motivational speaking by Sarah Irene Piao.","founder":{"@type":"Person","name":"Sarah Irene Piao","jobTitle":"Online Business Manager and Motivational Speaker","sameAs":["https://www.linkedin.com/in/sarah-irene-piao-83861a286"]},"areaServed":"Worldwide","sameAs":["https://www.linkedin.com/in/sarah-irene-piao-83861a286"]}</script>
 <link rel="icon" type="image/svg+xml" href="logo-mark.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -394,7 +401,7 @@ function show(){
   document.querySelectorAll('[data-view]').forEach(el=>el.classList.toggle('on',el.dataset.view===v));
   const vis=document.querySelectorAll('[data-view].on');document.querySelectorAll('.fill').forEach(el=>el.classList.remove('fill'));if(vis.length)vis[vis.length-1].classList.add('fill');
   document.querySelectorAll('[data-go]').forEach(a=>{if(a.dataset.go===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=v==='home'?'Sairene Syncs':PAGES[v].t+' · Sairene Syncs';
+  document.title=v==='home'?'Sairene Syncs | Online Business Management and Motivational Speaking':PAGES[v].t+' · Sairene Syncs';
   const n=PAGES[v].n;
   if(n){pager.hidden=false;pager.innerHTML=`<a href="${HREF[n[0]]}">← ${LABEL[n[0]]}</a><a href="${HREF[n[1]]}">${LABEL[n[1]]} →</a>`}else{pager.hidden=true;pager.innerHTML=''}
   const sub=(id==='values'||id==='how')?document.getElementById(id):null;

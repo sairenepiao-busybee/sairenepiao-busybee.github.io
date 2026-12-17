@@ -204,6 +204,35 @@ footer{margin-top:auto}
 @media(max-width:820px){.hero .art{display:none}.hero{min-height:0;align-items:flex-start;flex:1 0 auto}}
 .bmark{width:1.25em;margin-right:.3em;opacity:1;transform:none}
 .brand:hover .bmark,.brand.show .bmark,.brand:focus-visible .bmark{transform:scale(1.08) rotate(-6deg)}
+
+.mv{background:var(--sage)}
+.mvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.mvc{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--rose);border-radius:22px;padding:26px 28px 30px;display:flex;flex-direction:column;transition:background .8s ease,color .8s ease,border-color .8s ease}
+.mvc .mv-art{width:100%;height:auto;max-height:190px;display:block;margin-bottom:14px;color:var(--ink)}
+.mvc h3{color:var(--leaf);margin:0 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mvc blockquote{margin:0;font-family:Fraunces,Georgia,"Times New Roman",serif;font-variation-settings:"WONK" 0,"SOFT" 50;font-weight:600;font-size:clamp(23px,2.3vw,28px);line-height:1.42;color:var(--ink);max-width:34ch;transition:color .8s ease}
+.wl{font:600 17px "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--soft)}
+.hub{fill:var(--bg);transition:fill .8s ease}
+.gr{transform-box:fill-box;transform-origin:50% 50%}
+.night{opacity:0;transition:opacity .8s ease}
+.lights{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);font:700 17px "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.lights svg{width:20px;height:20px}
+.lights:hover{background:var(--deep);color:#fff}
+.lights:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.mvc.dark{background:#17302a;color:#e4f1ec;border-color:#2c4a43;border-top-color:var(--rose)}
+.mvc.dark h3{color:#8fc9ba}.mvc.dark blockquote{color:#e4f1ec}.mvc.dark .mv-art{color:#e4f1ec}
+.mvc.dark .hub{fill:#17302a}.mvc.dark .night{opacity:1}
+.mvc.dark .gr{filter:drop-shadow(0 0 6px rgba(246,195,173,.35))}
+.mvc.dark .lights{border-color:#f6c3ad;color:#f6c3ad}.mvc.dark .lights:hover{background:#f6c3ad;color:#17302a}
+.wb{transform:translateX(-28px);transition:transform 1.8s cubic-bezier(.4,0,.2,1)}
+.mvc.synced .wb{transform:none}
+@media (prefers-reduced-motion:no-preference){
+.ga{animation:gspin 48s linear infinite}.gb2{animation:gspinr 30s linear infinite}.gc{animation:gspin 24s linear infinite}
+.flow{animation:flow 7s linear infinite}@keyframes flow{to{transform:translateX(-56px)}}
+.dots circle{animation:hush 3.2s ease-in-out infinite}.dots circle:nth-child(2){animation-delay:.4s}.dots circle:nth-child(3){animation-delay:.8s}
+@keyframes hush{0%,100%{opacity:.25}40%{opacity:1}}}
+@media (prefers-reduced-motion:reduce){.wb{transform:none;transition:none}.mvc,.mvc blockquote,.hub,.night{transition:none}}
+@media(max-width:820px){.mvgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -274,9 +303,30 @@ footer{margin-top:auto}
     </ul>
   </div>
   <div class="facts">
-    <div class="fact"><div class="f-top"><span data-ico="listen"></span><strong>20 Years</strong></div><h3>Hearing What Goes Unsaid</h3><p>Two decades in corporate roles across bookkeeping, inventory, management, training and customer service taught me to hear the troubles people don't say out loud, whether they come from a customer, a coworker or the boss.</p></div>
+    <div class="fact"><div class="f-top"><span data-ico="listen"></span><strong>20 Years</strong></div><h3>Hearing What Goes Unsaid</h3><p>Two decades in corporate roles across bookkeeping, inventory, management, training and customer service taught me to hear the troubles people don't say out loud, whether they come from a customer, a coworker or a manager.</p></div>
     <div class="fact"><div class="f-top"><span data-ico="sop"></span><strong>14 Years</strong></div><h3>Building How Businesses Run</h3><p>As an online operations manager, I built company structures and SOPs from the ground up. As a subject matter expert, I test what works, measure what doesn't, and keep refining.</p></div>
     <div class="fact"><div class="f-top"><span data-ico="clock"></span><strong>1 Goal</strong></div><h3>A Business That Runs Like Clockwork</h3><p>Well oiled, free of rust and running smoothly, even while you sleep. No chasing required.</p></div>
+  </div>
+</div></section>
+
+<section class="mv band" id="mission" data-view="about">
+<div class="deco" aria-hidden="true">
+<svg class="d-g hide-s" style="right:-60px;top:-60px;width:300px;opacity:.10" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="6"/><g stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M100 22v14M100 164v14M22 100h14M164 100h14"/></g><path d="M100 100V56M100 100l30 18" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
+</div><div class="wrap">
+  <h2>Mission And Vision</h2>
+  <div class="mvgrid">
+    <article class="mvc" id="mvMission"><svg class="mv-art" viewBox="0 0 320 170" aria-hidden="true"><g transform="translate(0 14)">
+<path d="M22 40a14 14 0 0 1 14-14h66a14 14 0 0 1 14 14v42a14 14 0 0 1-14 14H58l-20 18V96h-2a14 14 0 0 1-14-14z" fill="var(--bg)" stroke="#3a7567" stroke-width="3" stroke-linejoin="round"/>
+<g class="dots" fill="#d97757"><circle cx="50" cy="61" r="5"/><circle cx="69" cy="61" r="5"/><circle cx="88" cy="61" r="5"/></g>
+<defs><clipPath id="wclip"><rect x="130" y="20" width="100" height="130"/></clipPath></defs>
+<g clip-path="url(#wclip)"><g class="flow"><path class="wv wa" d="M40 72 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0" fill="none" stroke="#d97757" stroke-width="5" stroke-linecap="round"/><path class="wv wb" d="M40 104 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0 q14.0 -22 28.0 0 t28.0 0" fill="none" stroke="#3a7567" stroke-width="5" stroke-linecap="round"/></g></g>
+<text x="238" y="78" class="wl">People</text><text x="238" y="110" class="wl">Systems</text>
+</g></svg><h3>Our Mission</h3><blockquote>We listen to what your business isn't saying, then bring your people and systems into sync.</blockquote></article>
+    <article class="mvc" id="mvVision"><svg class="mv-art" viewBox="0 0 320 170" aria-hidden="true">
+<g class="night"><path d="M40 34a16 16 0 1 0 18 20 13 13 0 1 1-18-20z" fill="#f6e3b4"/><g fill="#f6e3b4"><circle cx="270" cy="30" r="2.2"/><circle cx="292" cy="62" r="1.6"/><circle cx="84" cy="22" r="1.6"/><circle cx="300" cy="120" r="1.8"/><circle cx="26" cy="120" r="1.6"/></g></g>
+<path d="M30 156h260" stroke="currentColor" stroke-opacity=".18" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8"/>
+<g transform="translate(112.0 98.0)"><g class="gr ga"><circle r="54.1" fill="none"/><path d="M40.9 -8.1 L41.4 -4.6 L53.0 -3.3 L53.0 3.3 L41.4 4.6 L40.9 8.1 L40.0 11.6 L50.2 17.2 L47.7 23.4 L36.5 20.1 L34.7 23.2 L32.5 26.1 L39.8 35.1 L35.1 39.8 L26.1 32.5 L23.2 34.7 L20.1 36.5 L23.4 47.7 L17.2 50.2 L11.6 40.0 L8.1 40.9 L4.6 41.4 L3.3 53.0 L-3.3 53.0 L-4.6 41.4 L-8.1 40.9 L-11.6 40.0 L-17.2 50.2 L-23.4 47.7 L-20.1 36.5 L-23.2 34.7 L-26.1 32.5 L-35.1 39.8 L-39.8 35.1 L-32.5 26.1 L-34.7 23.2 L-36.5 20.1 L-47.7 23.4 L-50.2 17.2 L-40.0 11.6 L-40.9 8.1 L-41.4 4.6 L-53.0 3.3 L-53.0 -3.3 L-41.4 -4.6 L-40.9 -8.1 L-40.0 -11.6 L-50.2 -17.2 L-47.7 -23.4 L-36.5 -20.1 L-34.7 -23.2 L-32.5 -26.1 L-39.8 -35.1 L-35.1 -39.8 L-26.1 -32.5 L-23.2 -34.7 L-20.1 -36.5 L-23.4 -47.7 L-17.2 -50.2 L-11.6 -40.0 L-8.1 -40.9 L-4.6 -41.4 L-3.3 -53.0 L3.3 -53.0 L4.6 -41.4 L8.1 -40.9 L11.6 -40.0 L17.2 -50.2 L23.4 -47.7 L20.1 -36.5 L23.2 -34.7 L26.1 -32.5 L35.1 -39.8 L39.8 -35.1 L32.5 -26.1 L34.7 -23.2 L36.5 -20.1 L47.7 -23.4 L50.2 -17.2 L40.0 -11.6Z" fill="#d97757"/><circle r="17.0" class="hub"/><circle r="6.5" fill="#d97757"/></g></g><g transform="translate(190.0 98.0)"><g class="gr gb2"><circle r="36.1" fill="none"/><path d="M23.7 0.0 L23.5 3.3 L34.3 7.4 L32.1 14.1 L20.9 11.2 L19.2 13.9 L17.1 16.4 L23.4 26.2 L17.7 30.3 L10.4 21.3 L7.3 22.5 L4.1 23.3 L3.5 34.9 L-3.5 34.9 L-4.1 23.3 L-7.3 22.5 L-10.4 21.3 L-17.7 30.3 L-23.4 26.2 L-17.1 16.4 L-19.2 13.9 L-20.9 11.2 L-32.1 14.1 L-34.3 7.4 L-23.5 3.3 L-23.7 0.0 L-23.5 -3.3 L-34.3 -7.4 L-32.1 -14.1 L-20.9 -11.2 L-19.2 -13.9 L-17.1 -16.4 L-23.4 -26.2 L-17.7 -30.3 L-10.4 -21.3 L-7.3 -22.5 L-4.1 -23.3 L-3.5 -34.9 L3.5 -34.9 L4.1 -23.3 L7.3 -22.5 L10.4 -21.3 L17.7 -30.3 L23.4 -26.2 L17.1 -16.4 L19.2 -13.9 L20.9 -11.2 L32.1 -14.1 L34.3 -7.4 L23.5 -3.3Z" fill="#3a7567"/><circle r="11.0" class="hub"/><circle r="4.2" fill="#3a7567"/></g></g><g transform="translate(221.7 54.3)"><g class="gr gc"><circle r="30.1" fill="none"/><path d="M17.5 -2.8 L17.7 0.3 L28.9 3.2 L27.2 10.3 L15.9 7.8 L14.3 10.4 L12.3 12.7 L18.2 22.7 L12.0 26.5 L5.7 16.7 L2.8 17.5 L-0.3 17.7 L-3.2 28.9 L-10.3 27.2 L-7.8 15.9 L-10.4 14.3 L-12.7 12.3 L-22.7 18.2 L-26.5 12.0 L-16.7 5.7 L-17.5 2.8 L-17.7 -0.3 L-28.9 -3.2 L-27.2 -10.3 L-15.9 -7.8 L-14.3 -10.4 L-12.3 -12.7 L-18.2 -22.7 L-12.0 -26.5 L-5.7 -16.7 L-2.8 -17.5 L0.3 -17.7 L3.2 -28.9 L10.3 -27.2 L7.8 -15.9 L10.4 -14.3 L12.7 -12.3 L22.7 -18.2 L26.5 -12.0 L16.7 -5.7Z" fill="#7fbcab"/><circle r="8.0" class="hub"/><circle r="3.0" fill="#7fbcab"/></g></g>
+</svg><h3>Our Vision<button type="button" class="lights" id="lights" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lights Off</span></button></h3><blockquote>Businesses built like timeless clockwork, where leadership lives in every part and the rhythm runs long after the lights go out.</blockquote></article>
   </div>
 </div></section>
 
@@ -288,7 +338,7 @@ footer{margin-top:auto}
   <p>Good systems matter, but people matter most. These two beliefs shape everything I do.</p>
   <div class="pillars">
     <div class="pillar"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#d97757" opacity=".14"/><g class="flame"><path d="M36 12c6 7 8 11 8 15a8 8 0 0 1-16 0c0-4 2-8 8-15z" fill="#d97757"/><path d="M36 21c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#f6c3ad"/></g><path d="M36 36v4" stroke="#3a7567" stroke-width="2.5" stroke-linecap="round"/><rect x="27" y="40" width="18" height="22" rx="3" fill="none" stroke="#3a7567" stroke-width="3"/><path d="M22 62h28" stroke="#3a7567" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Reigniting The Spark</h3><p>I care deeply about the well-being of everyone I work with. When burnout creeps in, I help you slow down, manage the load and find the candle that once burned brightly for you. Then, as your coach and support, I help you light it again.</p></div></div>
-    <div class="pillar"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#3a7567" opacity=".12"/><g fill="none" stroke="#3a7567" stroke-width="2.5"><path d="M36 15L56 30L48 54H24L16 30Z" stroke-dasharray="3 4" stroke-linecap="round"/></g><g fill="#ffffff" stroke="#3a7567" stroke-width="3"><circle cx="36" cy="15" r="6"/><circle cx="56" cy="30" r="6"/><circle cx="48" cy="54" r="6"/><circle cx="24" cy="54" r="6"/><circle cx="16" cy="30" r="6"/></g><circle cx="36" cy="36" r="5" fill="#d97757"/></svg><div><h3>A Team That Leads Itself</h3><p>I help build a workforce so strong that it's hard to tell who the leader is. Everyone knows the plan, owns their part and backs each other up, so the team keeps running well even when the boss is away.</p></div></div>
+    <div class="pillar"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#3a7567" opacity=".12"/><g fill="none" stroke="#3a7567" stroke-width="2.5"><path d="M36 15L56 30L48 54H24L16 30Z" stroke-dasharray="3 4" stroke-linecap="round"/></g><g fill="#ffffff" stroke="#3a7567" stroke-width="3"><circle cx="36" cy="15" r="6"/><circle cx="56" cy="30" r="6"/><circle cx="48" cy="54" r="6"/><circle cx="24" cy="54" r="6"/><circle cx="16" cy="30" r="6"/></g><circle cx="36" cy="36" r="5" fill="#d97757"/></svg><div><h3>A Team That Leads Itself</h3><p>I help build a workforce so strong that it's hard to tell who the leader is. Everyone knows the plan, owns their part and backs each other up, so the team keeps running well even when the leader steps away.</p></div></div>
   </div>
 </div></section>
 
@@ -393,7 +443,7 @@ document.querySelectorAll('[data-ico]').forEach(el=>{el.innerHTML=icon(el.datase
 const PAGES={home:{t:'Sairene Syncs',n:null},about:{t:'About Me',n:['home','services']},services:{t:'Services',n:['about','speaking']},speaking:{t:'Speaking',n:['services','milestones']},milestones:{t:'Milestones',n:['speaking','contact']},contact:{t:'Work With Me',n:['milestones','home']}};
 const LABEL={home:'Home',about:'About Me',services:'Services',speaking:'Speaking',milestones:'Milestones',contact:'Work With Me'};
 const HREF={home:'#top',about:'#about',services:'#services',speaking:'#speaking',milestones:'#milestones',contact:'#contact'};
-const ALIAS={'':'home',top:'home',about:'about',values:'about',services:'services',speaking:'speaking',milestones:'milestones',contact:'contact',how:'contact'};
+const ALIAS={'':'home',top:'home',about:'about',values:'about',mission:'about',services:'services',speaking:'speaking',milestones:'milestones',contact:'contact',how:'contact'};
 const root=document.documentElement;root.classList.add('js');
 const pager=document.getElementById('pager');
 function show(){
@@ -405,10 +455,15 @@ function show(){
   document.title=v==='home'?'Sairene Syncs | Online Business Management and Motivational Speaking':PAGES[v].t+' · Sairene Syncs';
   const n=PAGES[v].n;
   if(n){pager.hidden=false;pager.innerHTML=`<a href="${HREF[n[0]]}">← ${LABEL[n[0]]}</a><a href="${HREF[n[1]]}">${LABEL[n[1]]} →</a>`}else{pager.hidden=true;pager.innerHTML=''}
-  const sub=(id==='values'||id==='how')?document.getElementById(id):null;
+  const sub=(id==='values'||id==='how'||id==='mission')?document.getElementById(id):null;
   root.style.scrollBehavior='auto';if(sub)sub.scrollIntoView();else window.scrollTo(0,0);root.style.scrollBehavior='';
 }
 addEventListener('hashchange',show);show();
+/* Mission and Vision: waves fall into step when the card comes into view; lights switch on the vision card */
+{const mc=document.getElementById('mvMission');
+if(mc){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)mc.classList.add('synced');else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>mc.classList.add('synced'),500);io.disconnect()}}),{threshold:.5});io.observe(mc)}}
+const vc=document.getElementById('mvVision'),lb=document.getElementById('lights');
+if(vc&&lb)lb.addEventListener('click',()=>{const d=vc.classList.toggle('dark');lb.setAttribute('aria-pressed',String(d));lb.querySelector('span').textContent=d?'Lights On':'Lights Off'});}
 /* Photo: gentle lift and tilt on hover, same on tap */
 {const pw=document.getElementById('pwrap'),ph=pw.querySelector('.photo');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
